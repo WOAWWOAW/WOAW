@@ -1,3 +1,24 @@
+---
+projects:
+  - name: Project 1
+    image:
+    icon:
+  - name: Project 2
+    image:
+    icon:
+  - name: Project 3
+    image:
+    icon:
+  - name: Project 4
+    image:
+    icon:
+  - name: Project 5
+    image:
+    icon:
+  - name: Project 6
+    image:
+    icon:
+---
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -42,15 +63,22 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
 </header>
 
 <main id="main">
-  <!-- portal tiles: each one becomes a link to its own page; aria-labels name the destination -->
-  <a class="tile hero" href="#" aria-label="Past projects"><svg class="i arr"><use href="#ar"/></svg></a>
-  <div class="grid">
-    <a class="tile" href="#" aria-label="Portfolio"><svg class="i arr"><use href="#ar"/></svg></a>
-    <a class="tile" href="#" aria-label="Services"><svg class="i arr"><use href="#ar"/></svg></a>
-    <a class="tile" href="max/" aria-label="MAX"><svg class="i arr"><use href="#ar"/></svg></a>
-    <a class="tile" href="#" aria-label="Engine"><svg class="i arr"><use href="#ar"/></svg></a>
-    <a class="tile" href="#" aria-label="Tile 5"><svg class="i arr"><use href="#ar"/></svg></a>
-    <a class="tile" href="#" aria-label="Tile 6"><svg class="i arr"><use href="#ar"/></svg></a>
+  <ul class="icons">
+    <li><a href="#projects"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M12 14h24v20H12zM12 20h24"/></svg>01<span>Portfolio</span></a></li>
+    <li><a href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12" stroke-dasharray="4 5"/></svg>02<span>W// Engine</span></a></li>
+    <li><a href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 16 10 12v22l14 4 14-4V12zM24 16v22"/></svg>03<span>W// Learn</span></a></li>
+    <li><a href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 11 11 18l13 7 13-7zM11 25l13 7 13-7M11 31l13 7 13-7"/></svg>04<span>W// Resources</span></a></li>
+    <li><a href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="6"/><path d="M13 37c0-15 22-15 22 0"/></svg>05<span>About me</span></a></li>
+    <li><a href="#"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M11 15h26v18H11zM11 15l13 11 13-11"/></svg>06<span>Contact</span></a></li>
+  </ul>
+
+  <div class="projects" id="projects">
+    {% for p in page.projects %}
+    <figure class="project">
+      {% if p.image %}<img class="tile" src="{{ p.image }}" alt="{{ p.name }}">{% else %}<div class="tile ph"></div>{% endif %}
+      <figcaption><span class="mark">{% if p.icon %}<img src="{{ p.icon }}" alt="">{% endif %}</span>{{ p.name }}</figcaption>
+    </figure>
+    {% endfor %}
   </div>
 </main>
 
