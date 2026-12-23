@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOAW</title>
+<script>
+/* intro plays unless the visitor prefers reduced motion */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro")}
+</script>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sl" viewBox="0 0 24 24"><path d="M9 21 15 3M15 21 21 3"/></symbol>
+  <symbol id="ar" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+  <symbol id="al" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="ar-r" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="veil" aria-hidden="true"></div>
+
+<header>
+  <a id="logo" href="./" aria-label="Home"><img src="logo-w-white.png" width="640" height="499" alt="W"></a>
+
+  <div class="menu" id="menu">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Services">
+      <svg class="i"><use href="#sl"/></svg>
+    </button>
+    <div class="panel" id="menuPanel">
+      <ul>
+        <li style="--i:0"><a href="design/"><svg class="i"><use href="#sl"/></svg>Design</a></li>
+        <li style="--i:1"><a href="graphic/"><svg class="i"><use href="#sl"/></svg>Graphic</a></li>
+        <li style="--i:2"><a href="systems/"><svg class="i"><use href="#sl"/></svg>Systems</a></li>
+        <li style="--i:3"><a href="tools/"><svg class="i"><use href="#sl"/></svg>Tools</a></li>
+        <li style="--i:4"><a class="max" href="max/"><svg class="i"><use href="#sl"/></svg>MAX</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <!-- portal tiles: each one becomes a link to its own page; aria-labels name the destination -->
+  <a class="tile hero" href="#" aria-label="Past projects"><svg class="i arr"><use href="#ar"/></svg></a>
+  <div class="grid">
+    <a class="tile" href="#" aria-label="Portfolio"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Services"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="max/" aria-label="MAX"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Engine"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Tile 5"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Tile 6"><svg class="i arr"><use href="#ar"/></svg></a>
+  </div>
+</main>
+
+<footer>
+  <img src="logo-w-white.png" width="640" height="499" alt="W">
+  <svg class="i"><use href="#sl"/></svg>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
