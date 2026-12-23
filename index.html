@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WOAW</title>
+<meta name="description" content="WOAW designs Discord servers from the project out: structure, visual identity, bots and staff tools. One payment, no subscription.">
+<style>
+/* Optional: drop your font files in a /fonts folder. Without them, the fallbacks below are used. */
+@font-face{font-family:"Outfit";src:local("Outfit"),url("fonts/Outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"Supreme";src:local("Supreme"),url("fonts/Supreme.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --bg:#2b2b2b; --ink:#f2f2f2; --mute:#b8b8b8; --red:#d94040; --line:rgba(255,255,255,.2);
+  --display:"Outfit","Arial Black",Arial,sans-serif;
+  --body:"Supreme","Segoe UI",Arial,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 var(--body)}
+a{color:var(--ink);text-underline-offset:.25em}
+a:hover{color:var(--red)}
+a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
+.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
+header.top{display:flex;gap:1.5rem;justify-content:space-between;align-items:baseline;padding:1.5rem 0}
+header.top b{font:800 1.4rem var(--display)}
+header.top b i{color:var(--red);font-style:normal}
+nav{display:flex;gap:1.25rem;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--ink)}
+
+/* hero */
+.hero{position:relative;padding:3rem 0 4.5rem;overflow:hidden}
+.contours{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2;opacity:.13;pointer-events:none}
+.hero .wrap{position:relative}
+.mark{display:block;width:min(100%,38rem);height:auto;margin:0 0 2rem -.5rem}
+.mark text{font:800 400px var(--display);fill:var(--ink)}
+.mark .cut{fill:none;stroke:var(--bg);stroke-width:13;stroke-linecap:round}
+.mark .sl{fill:var(--red)}
+h1{font:700 clamp(1.8rem,5vw,3rem)/1.12 var(--display);margin:0 0 1.25rem;max-width:20ch}
+.lead{max-width:38rem;color:var(--mute);margin:0}
+
+section{padding:3.5rem 0;border-top:1px solid var(--line)}
+h2{font:700 clamp(1.4rem,3vw,1.9rem)/1.2 var(--display);margin:0 0 1.5rem}
+p{max-width:40rem;margin:0 0 1rem}
+
+dl{margin:0;display:grid;gap:1.6rem;max-width:44rem}
+dt{font:700 1.25rem var(--display)}
+dt i{color:var(--red);font-style:normal}
+dd{margin:.2rem 0 0;color:var(--mute)}
+
+ol{margin:0;padding-left:1.4rem;max-width:40rem}
+ol li{margin-bottom:1rem;padding-left:.4rem}
+ol li::marker{color:var(--red);font-family:var(--display);font-weight:700}
+ol strong{font-family:var(--display)}
+ul.files{margin:0;padding-left:1.2rem;max-width:40rem;color:var(--mute)}
+ul.files li{margin-bottom:.35rem}
+
+footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <b>W<i>//</i></b>
+    <nav aria-label="Sections">
+      <a href="#approach">Approach</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#work">Work</a>
+    </nav>
+  </header>
+</div>
+
+<main>
+<div class="hero">
+  <!-- placeholder contour lines: replace with your own topography export -->
+  <svg class="contours" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <path d="M0 80C200 40 330 130 520 90S900 30 1200 100"/>
+    <path d="M0 170C220 130 360 230 560 180S920 120 1200 200"/>
+    <path d="M0 270C180 240 380 330 600 280S950 230 1200 300"/>
+    <path d="M0 370C240 330 400 430 640 380S980 320 1200 400"/>
+    <path d="M0 470C200 440 420 530 660 480S1000 430 1200 500"/>
+    <path d="M0 560C260 520 440 600 700 570S1020 520 1200 590"/>
+  </svg>
+  <div class="wrap">
+    <!-- placeholder wordmark: swap for your final W// PNG/SVG when ready -->
+    <svg class="mark" viewBox="0 0 900 430" role="img" aria-label="W//">
+      <text x="0" y="380">W</text>
+      <polygon class="sl" points="640,40 700,40 600,380 540,380"/>
+      <polygon class="sl" points="780,40 840,40 740,380 680,380"/>
+      <path class="cut" d="M0 135C140 105 230 175 360 140S560 100 900 150"/>
+      <path class="cut" d="M0 225C150 195 250 275 390 235S580 195 900 245"/>
+      <path class="cut" d="M0 315C160 285 270 365 410 325S600 290 900 335"/>
+    </svg>
+    <h1>Discord servers, designed from the project out.</h1>
+    <p class="lead">A server is a medium, not the goal. WOAW gives your project its structure, its look and its tools, then hands you a finished server that runs without us.</p>
+  </div>
+</div>
+
+<section id="approach">
+  <div class="wrap">
+    <h2>You bring the project. We shape it.</h2>
+    <p>Most servers copy the servers their founders already know: the same channels, the same roles, the same pings. We start somewhere else, with what your project is and why people would gather around it.</p>
+    <p>You know your subject. We work on the form: the philosophy of the server, the channel list, the roles, the look, the bots. Every server is built from scratch, never from a template.</p>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <h2>Services</h2>
+    <dl>
+      <div><dt>W<i>//</i> Design</dt><dd>The server itself. We define why it exists, then build the channel list and the role structure that follow from it.</dd></div>
+      <div><dt>W<i>//</i> Graphic</dt><dd>The full visual identity: banners, icons, emojis, bot interfaces, and the art direction that ties them together.</dd></div>
+      <div><dt>W<i>//</i> Systems</dt><dd>Custom bots and databases that work through panel channels, so you never need to add another bot.</dd></div>
+      <div><dt>W<i>//</i> Tools</dt><dd>Staff tools and server-specific mechanics, including moderation based on your own rules with votes for heavy punishments.</dd></div>
+      <div><dt>W<i>//</i> MAX</dt><dd>Everything above, plus options reserved for this tier.</dd></div>
+    </dl>
+    <p style="margin-top:1.6rem">Each service is bought once. No subscription.</p>
+  </div>
+</section>
+
+<section id="process">
+  <div class="wrap">
+    <h2>How a project goes</h2>
+    <ol>
+      <li><strong>We talk about the project.</strong> What it is, who it is for, and what people will do there. If the answer is still &ldquo;I just want a server&rdquo;, come back when it isn&rsquo;t.</li>
+      <li><strong>We design the form.</strong> Philosophy, channels, roles, and the visual identity.</li>
+      <li><strong>We build it.</strong> The server, the assets and, if ordered, the bots and tools.</li>
+      <li><strong>You receive a finished project.</strong> Everything you need to run it yourself.</li>
+    </ol>
+    <p style="margin-top:2rem">A delivery contains:</p>
+    <ul class="files">
+      <li>a 10-minute walkthrough video</li>
+      <li>a philosophy document explaining the choices made</li>
+      <li>the graphic design files</li>
+      <li>staff applications and a role and permission sheet</li>
+      <li>the bot code and a how-to tutorial</li>
+    </ul>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <h2>Work</h2>
+    <p>Case studies will appear here. Until then, the WOAW server is the portfolio: every channel, role and bot in it is the work.</p>
+    <p><a href="#">Join the Discord</a></p>
+  </div>
+</section>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>WOAW</span>
+    <a href="#">Discord</a>
+  </footer>
+</div>
+
+</body>
+</html>
