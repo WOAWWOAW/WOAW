@@ -4,158 +4,139 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WOAW</title>
-<meta name="description" content="WOAW designs Discord servers from the project out: structure, visual identity, bots and staff tools. One payment, no subscription.">
+<script>
+/* intro plays unless the visitor prefers reduced motion */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro")}
+</script>
 <style>
-/* Optional: drop your font files in a /fonts folder. Without them, the fallbacks below are used. */
 @font-face{font-family:"Outfit";src:local("Outfit"),url("fonts/Outfit.woff2") format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Supreme";src:local("Supreme"),url("fonts/Supreme.woff2") format("woff2");font-weight:100 900;font-display:swap}
 :root{
-  --bg:#2b2b2b; --ink:#f2f2f2; --mute:#b8b8b8; --red:#d94040; --line:rgba(255,255,255,.2);
+  --black:#000; --white:#fff; --red:#d94040; --grey:#efefef; --grey-line:#cfcfcf;
   --display:"Outfit","Arial Black",Arial,sans-serif;
   --body:"Supreme","Segoe UI",Arial,sans-serif;
-  color-scheme:dark;
+  --bar:3.5rem; --pad:1.25rem;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:1.05rem/1.65 var(--body)}
-a{color:var(--ink);text-underline-offset:.25em}
-a:hover{color:var(--red)}
-a:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.wrap{max-width:62rem;margin:0 auto;padding:0 1.5rem}
-header.top{display:flex;gap:1.5rem;justify-content:space-between;align-items:baseline;padding:1.5rem 0}
-header.top b{font:800 1.4rem var(--display)}
-header.top b i{color:var(--red);font-style:normal}
-nav{display:flex;gap:1.25rem;flex-wrap:wrap}
-nav a{text-decoration:none;color:var(--mute)}
-nav a:hover{color:var(--ink)}
+body{margin:0;background:var(--white);color:var(--black);font:1rem/1.5 var(--body)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.25;stroke-linecap:butt;display:block}
+.skip{position:absolute;left:-9999px}
+.skip:focus{left:var(--pad);top:.5rem;background:var(--white);color:var(--black);padding:.5rem 1rem;z-index:99}
 
-/* hero */
-.hero{position:relative;padding:3rem 0 4.5rem;overflow:hidden}
-.contours{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2;opacity:.13;pointer-events:none}
-.hero .wrap{position:relative}
-.mark{display:block;width:min(100%,38rem);height:auto;margin:0 0 2rem -.5rem}
-.mark text{font:800 400px var(--display);fill:var(--ink)}
-.mark .cut{fill:none;stroke:var(--bg);stroke-width:13;stroke-linecap:round}
-.mark .sl{fill:var(--red)}
-h1{font:700 clamp(1.8rem,5vw,3rem)/1.12 var(--display);margin:0 0 1.25rem;max-width:20ch}
-.lead{max-width:38rem;color:var(--mute);margin:0}
+/* header */
+header{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
+#logo{font:800 1.9rem/1 var(--display);transform-origin:center;display:block}
+.menu{position:relative}
+.menu-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;color:var(--white)}
+.menu-btn svg.i{width:1.75rem;height:1.75rem}
+.panel{position:absolute;right:calc(var(--pad) * -1);top:100%;width:min(17rem,100vw);background:var(--black);display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .5s cubic-bezier(.3,0,.2,1),visibility 0s .5s}
+.panel > ul{overflow:hidden;list-style:none;margin:0;padding:0;min-height:0}
+.menu.open .panel{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .5s cubic-bezier(.3,0,.2,1),visibility 0s}
+.panel li{opacity:0;transform:translateY(-.9rem);transition:opacity .3s,transform .4s cubic-bezier(.3,0,.2,1)}
+.menu.open .panel li{opacity:1;transform:none;transition-delay:calc(var(--i) * 70ms + 120ms)}
+.panel a{display:flex;align-items:center;gap:.75rem;padding:.95rem var(--pad);font:600 1.05rem var(--display);color:var(--white)}
+.panel a:hover{background:#1a1a1a}
+.panel a.max{color:var(--red)}
+.panel svg.i{width:1.25rem;height:1.25rem}
 
-section{padding:3.5rem 0;border-top:1px solid var(--line)}
-h2{font:700 clamp(1.4rem,3vw,1.9rem)/1.2 var(--display);margin:0 0 1.5rem}
-p{max-width:40rem;margin:0 0 1rem}
+/* page */
+main{padding:var(--pad)}
+.tile{position:relative;display:block;background:var(--grey);border:1px solid var(--grey-line);
+  background-image:
+    linear-gradient(to top right,transparent calc(50% - .5px),var(--grey-line) calc(50% - .5px),var(--grey-line) calc(50% + .5px),transparent calc(50% + .5px)),
+    linear-gradient(to bottom right,transparent calc(50% - .5px),var(--grey-line) calc(50% - .5px),var(--grey-line) calc(50% + .5px),transparent calc(50% + .5px));
+  transition:border-color .2s}
+.tile:hover{border-color:var(--black)}
+.tile .arr{position:absolute;right:1rem;bottom:1rem;width:1.75rem;height:1.75rem;transition:transform .25s}
+.tile:hover .arr{transform:translate(.25rem,-.25rem)}
+.tile.hero{aspect-ratio:16/7;min-height:14rem}
+.grid{display:grid;gap:var(--pad);margin-top:var(--pad);grid-template-columns:repeat(3,1fr)}
+.grid .tile{aspect-ratio:4/3}
+@media (max-width:60rem){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:38rem){.grid{grid-template-columns:1fr}.tile.hero{aspect-ratio:4/3}}
 
-dl{margin:0;display:grid;gap:1.6rem;max-width:44rem}
-dt{font:700 1.25rem var(--display)}
-dt i{color:var(--red);font-style:normal}
-dd{margin:.2rem 0 0;color:var(--mute)}
+footer{height:var(--bar);background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);margin-top:var(--pad)}
+footer b{font:800 1.25rem/1 var(--display)}
 
-ol{margin:0;padding-left:1.4rem;max-width:40rem}
-ol li{margin-bottom:1rem;padding-left:.4rem}
-ol li::marker{color:var(--red);font-family:var(--display);font-weight:700}
-ol strong{font-family:var(--display)}
-ul.files{margin:0;padding-left:1.2rem;max-width:40rem;color:var(--mute)}
-ul.files li{margin-bottom:.35rem}
-
-footer{padding:2.5rem 0 3.5rem;border-top:1px solid var(--line);color:var(--mute);display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+/* intro: black screen, W centred, then it travels to its place and the page appears */
+.veil{display:none}
+html.intro{overflow:hidden}
+html.intro .veil{display:block;position:fixed;inset:0;background:var(--black);z-index:20;opacity:1}
+html.intro #logo{transition:none}
+html.intro .menu-btn{opacity:0}
+html.intro.play #logo{transition:transform 1s cubic-bezier(.65,0,.2,1)}
+html.intro.play .veil{opacity:0;transition:opacity .9s .15s}
+html.intro.play .menu-btn{opacity:1;transition:opacity .6s .7s}
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="wrap">
-  <header class="top">
-    <b>W<i>//</i></b>
-    <nav aria-label="Sections">
-      <a href="#approach">Approach</a>
-      <a href="#services">Services</a>
-      <a href="#process">Process</a>
-      <a href="#work">Work</a>
-    </nav>
-  </header>
-</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sl" viewBox="0 0 24 24"><path d="M9 21 15 3M15 21 21 3"/></symbol>
+  <symbol id="ar" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+</svg>
 
-<main>
-<div class="hero">
-  <!-- placeholder contour lines: replace with your own topography export -->
-  <svg class="contours" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <path d="M0 80C200 40 330 130 520 90S900 30 1200 100"/>
-    <path d="M0 170C220 130 360 230 560 180S920 120 1200 200"/>
-    <path d="M0 270C180 240 380 330 600 280S950 230 1200 300"/>
-    <path d="M0 370C240 330 400 430 640 380S980 320 1200 400"/>
-    <path d="M0 470C200 440 420 530 660 480S1000 430 1200 500"/>
-    <path d="M0 560C260 520 440 600 700 570S1020 520 1200 590"/>
-  </svg>
-  <div class="wrap">
-    <!-- placeholder wordmark: swap for your final W// PNG/SVG when ready -->
-    <svg class="mark" viewBox="0 0 900 430" role="img" aria-label="W//">
-      <text x="0" y="380">W</text>
-      <polygon class="sl" points="640,40 700,40 600,380 540,380"/>
-      <polygon class="sl" points="780,40 840,40 740,380 680,380"/>
-      <path class="cut" d="M0 135C140 105 230 175 360 140S560 100 900 150"/>
-      <path class="cut" d="M0 225C150 195 250 275 390 235S580 195 900 245"/>
-      <path class="cut" d="M0 315C160 285 270 365 410 325S600 290 900 335"/>
-    </svg>
-    <h1>Discord servers, designed from the project out.</h1>
-    <p class="lead">A server is a medium, not the goal. WOAW gives your project its structure, its look and its tools, then hands you a finished server that runs without us.</p>
+<div class="veil" aria-hidden="true"></div>
+
+<header>
+  <!-- placeholder: replace the letter with your final W logo (white version) -->
+  <a id="logo" href="./" aria-label="Home">W</a>
+
+  <div class="menu" id="menu">
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Services">
+      <svg class="i"><use href="#sl"/></svg>
+    </button>
+    <div class="panel" id="menuPanel">
+      <ul>
+        <!-- later: point each href to its page (design.html, graphic.html, ...) -->
+        <li style="--i:0"><a href="#"><svg class="i"><use href="#sl"/></svg>Design</a></li>
+        <li style="--i:1"><a href="#"><svg class="i"><use href="#sl"/></svg>Graphic</a></li>
+        <li style="--i:2"><a href="#"><svg class="i"><use href="#sl"/></svg>Systems</a></li>
+        <li style="--i:3"><a href="#"><svg class="i"><use href="#sl"/></svg>Tools</a></li>
+        <li style="--i:4"><a class="max" href="#"><svg class="i"><use href="#sl"/></svg>MAX</a></li>
+      </ul>
+    </div>
   </div>
-</div>
+</header>
 
-<section id="approach">
-  <div class="wrap">
-    <h2>You bring the project. We shape it.</h2>
-    <p>Most servers copy the servers their founders already know: the same channels, the same roles, the same pings. We start somewhere else, with what your project is and why people would gather around it.</p>
-    <p>You know your subject. We work on the form: the philosophy of the server, the channel list, the roles, the look, the bots. Every server is built from scratch, never from a template.</p>
+<main id="main">
+  <!-- portal tiles: each one becomes a link to its own page; aria-labels name the destination -->
+  <a class="tile hero" href="#" aria-label="Past projects"><svg class="i arr"><use href="#ar"/></svg></a>
+  <div class="grid">
+    <a class="tile" href="#" aria-label="Portfolio"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Services"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="MAX"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Engine"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Tile 5"><svg class="i arr"><use href="#ar"/></svg></a>
+    <a class="tile" href="#" aria-label="Tile 6"><svg class="i arr"><use href="#ar"/></svg></a>
   </div>
-</section>
-
-<section id="services">
-  <div class="wrap">
-    <h2>Services</h2>
-    <dl>
-      <div><dt>W<i>//</i> Design</dt><dd>The server itself. We define why it exists, then build the channel list and the role structure that follow from it.</dd></div>
-      <div><dt>W<i>//</i> Graphic</dt><dd>The full visual identity: banners, icons, emojis, bot interfaces, and the art direction that ties them together.</dd></div>
-      <div><dt>W<i>//</i> Systems</dt><dd>Custom bots and databases that work through panel channels, so you never need to add another bot.</dd></div>
-      <div><dt>W<i>//</i> Tools</dt><dd>Staff tools and server-specific mechanics, including moderation based on your own rules with votes for heavy punishments.</dd></div>
-      <div><dt>W<i>//</i> MAX</dt><dd>Everything above, plus options reserved for this tier.</dd></div>
-    </dl>
-    <p style="margin-top:1.6rem">Each service is bought once. No subscription.</p>
-  </div>
-</section>
-
-<section id="process">
-  <div class="wrap">
-    <h2>How a project goes</h2>
-    <ol>
-      <li><strong>We talk about the project.</strong> What it is, who it is for, and what people will do there. If the answer is still &ldquo;I just want a server&rdquo;, come back when it isn&rsquo;t.</li>
-      <li><strong>We design the form.</strong> Philosophy, channels, roles, and the visual identity.</li>
-      <li><strong>We build it.</strong> The server, the assets and, if ordered, the bots and tools.</li>
-      <li><strong>You receive a finished project.</strong> Everything you need to run it yourself.</li>
-    </ol>
-    <p style="margin-top:2rem">A delivery contains:</p>
-    <ul class="files">
-      <li>a 10-minute walkthrough video</li>
-      <li>a philosophy document explaining the choices made</li>
-      <li>the graphic design files</li>
-      <li>staff applications and a role and permission sheet</li>
-      <li>the bot code and a how-to tutorial</li>
-    </ul>
-  </div>
-</section>
-
-<section id="work">
-  <div class="wrap">
-    <h2>Work</h2>
-    <p>Case studies will appear here. Until then, the WOAW server is the portfolio: every channel, role and bot in it is the work.</p>
-    <p><a href="#">Join the Discord</a></p>
-  </div>
-</section>
 </main>
 
-<div class="wrap">
-  <footer>
-    <span>WOAW</span>
-    <a href="#">Discord</a>
-  </footer>
-</div>
+<footer>
+  <b>W</b>
+  <svg class="i"><use href="#sl"/></svg>
+</footer>
 
+<script>
+(function(){
+  var root=document.documentElement, logo=document.getElementById("logo");
+  if(root.classList.contains("intro")){
+    var r=logo.getBoundingClientRect();
+    var dx=innerWidth/2-(r.left+r.width/2), dy=innerHeight/2-(r.top+r.height/2);
+    logo.style.transform="translate("+dx+"px,"+dy+"px) scale(2.6)";
+    setTimeout(function(){root.classList.add("play");logo.style.transform="";},1100);
+    setTimeout(function(){root.classList.remove("intro","play");},2300);
+  }
+  var menu=document.getElementById("menu"), btn=document.getElementById("menuBtn");
+  function set(open){menu.classList.toggle("open",open);btn.setAttribute("aria-expanded",open)}
+  btn.addEventListener("click",function(){set(!menu.classList.contains("open"))});
+  document.addEventListener("click",function(e){if(!menu.contains(e.target))set(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"){set(false);btn.focus()}});
+})();
+</script>
 </body>
 </html>
