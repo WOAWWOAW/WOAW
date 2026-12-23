@@ -102,7 +102,7 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 .icons{list-style:none;margin:0 0 2.5rem;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.4rem;max-width:42rem}
 .icons a{display:block;font:600 .7rem/1.2 var(--display)}
 .icons .sq{display:flex;align-items:center;justify-content:center;aspect-ratio:1;background:var(--black);margin-bottom:.4rem}
-.icons svg{width:72%;height:72%;fill:none;stroke:var(--white);stroke-width:1}
+.icons svg{width:40%;height:40%;fill:none;stroke:var(--white);stroke-width:.75}
 .icons svg *{vector-effect:non-scaling-stroke}
 .icons .sq img{width:46%;height:auto}
 .icons .name{display:block;margin-top:.15rem;font-weight:400;font-size:.62rem}
