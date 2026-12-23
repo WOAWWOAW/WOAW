@@ -28,7 +28,8 @@ svg.i{width:1.5rem;height:1.5rem;fill:none;stroke:currentColor;stroke-width:1.25
 
 /* header */
 header{position:sticky;top:0;z-index:30;height:var(--bar);background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad)}
-#logo{font:800 1.9rem/1 var(--display);transform-origin:center;display:block}
+#logo{display:block;transform-origin:center;line-height:0}
+#logo img{display:block;height:1.75rem;width:auto}
 .menu{position:relative}
 .menu-btn{display:flex;align-items:center;justify-content:center;width:2.75rem;height:2.75rem;color:var(--white)}
 .menu-btn svg.i{width:1.75rem;height:1.75rem}
@@ -59,7 +60,7 @@ main{padding:var(--pad)}
 @media (max-width:38rem){.grid{grid-template-columns:1fr}.tile.hero{aspect-ratio:4/3}}
 
 footer{height:var(--bar);background:var(--black);color:var(--white);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);margin-top:var(--pad)}
-footer b{font:800 1.25rem/1 var(--display)}
+footer img{display:block;height:1.4rem;width:auto}
 
 /* intro: black screen, W centred, then it travels to its place and the page appears */
 .veil{display:none}
@@ -83,8 +84,7 @@ html.intro.play .menu-btn{opacity:1;transition:opacity .6s .7s}
 <div class="veil" aria-hidden="true"></div>
 
 <header>
-  <!-- placeholder: replace the letter with your final W logo (white version) -->
-  <a id="logo" href="./" aria-label="Home">W</a>
+  <a id="logo" href="./" aria-label="Home"><img src="logo-w-white.png" width="640" height="499" alt="W"></a>
 
   <div class="menu" id="menu">
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menuPanel" aria-label="Services">
@@ -117,7 +117,7 @@ html.intro.play .menu-btn{opacity:1;transition:opacity .6s .7s}
 </main>
 
 <footer>
-  <b>W</b>
+  <img src="logo-w-white.png" width="640" height="499" alt="W">
   <svg class="i"><use href="#sl"/></svg>
 </footer>
 
@@ -127,7 +127,7 @@ html.intro.play .menu-btn{opacity:1;transition:opacity .6s .7s}
   if(root.classList.contains("intro")){
     var r=logo.getBoundingClientRect();
     var dx=innerWidth/2-(r.left+r.width/2), dy=innerHeight/2-(r.top+r.height/2);
-    logo.style.transform="translate("+dx+"px,"+dy+"px) scale(2.6)";
+    logo.style.transform="translate("+dx+"px,"+dy+"px) scale(2.8)";
     setTimeout(function(){root.classList.add("play");logo.style.transform="";},1100);
     setTimeout(function(){root.classList.remove("intro","play");},2300);
   }
