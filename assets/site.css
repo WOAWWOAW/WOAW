@@ -145,3 +145,7 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 /* room for the O overshoot; slightly larger squares on desktop only */
 .wordmark svg{aspect-ratio:340/82}
 @media (min-width:60rem){.icons{max-width:52rem;gap:1rem}}
+
+/* services sub-menu */
+.icons[hidden]{display:none}
+.icons a.max-tile svg,.icons a.max-tile:hover svg{stroke:var(--red)}
