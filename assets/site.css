@@ -123,3 +123,5 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 .marquee span{flex:none;animation:marquee 120s linear infinite}
 @keyframes marquee{to{transform:translateX(-100%)}}
 @media (prefers-reduced-motion:reduce){.marquee span{animation:none}}
+/* taller letters */
+.marquee{transform:scaleY(2.5);margin-top:.75rem;margin-bottom:2.75rem}
