@@ -135,3 +135,10 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 /* heaviest weight, natural letter shapes */
 .wordmark text{font-weight:900}
 .wordmark svg{max-width:18rem;aspect-ratio:340/74}
+/* bigger, left-aligned title and labels */
+.wordmark svg{max-width:32rem;margin:0}
+.icons{text-align:left}
+/* soft hover change */
+.icons .sq{transition:background-color .2s ease,box-shadow .2s ease}
+.icons svg{transition:stroke .2s ease}
+.icons img{transition:filter .2s ease}
