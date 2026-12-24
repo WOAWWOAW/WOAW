@@ -29,7 +29,7 @@ projects:
 /* intro plays unless the visitor prefers reduced motion */
 if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("intro")}
 </script>
-<link rel="stylesheet" href="assets/site.css?v=11">
+<link rel="stylesheet" href="assets/site.css?v=12">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/favicon.png">
 </head>
@@ -79,13 +79,13 @@ if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentEle
     <li><a href="design/"><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1zM1 23A22 22 0 0 1 23 1"/></svg></span><span class="name">Design</span></a></li>
     <li><a href="graphic/"><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h15v15H1zM8 8h15v15H8z"/></svg></span><span class="name">Graphic</span></a></li>
     <li><a href="systems/"><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h10v10H1zM13 1h10v10H13zM1 13h10v10H1zM13 13h10v10H13z"/></svg></span><span class="name">Systems</span></a></li>
-    <li><a href="tools/"><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1v22h22zM1 12h11v11M1 12l11 11"/></svg></span><span class="name">Tools</span></a></li>
+    <li><a href="tools/"><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1v22h22z"/><path stroke-linejoin="bevel" d="M1 12h11v11M1 12l11 11"/></svg></span><span class="name">Tools</span></a></li>
     <li><a class="max-tile" href="max/"><span class="sq"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 1h22v22H1zM12 1l11 11-11 11L1 12z"/></svg></span><span class="name">MAX</span></a></li>
   </ul>
 <script>
 (function(){var a=document.getElementById('menu-main'),b=document.getElementById('menu-services');
 function show(){var on=location.hash==='#services';a.hidden=on;b.hidden=!on;}
-addEventListener('hashchange',show);show();})();
+addEventListener('hashchange',function(){show();var m=a.hidden?b:a;m.classList.remove('enter');void m.offsetWidth;m.classList.add('enter');});show();})();
 </script>
 
   <div class="projects" id="projects">
