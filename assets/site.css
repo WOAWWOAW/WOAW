@@ -150,7 +150,8 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 .icons[hidden]{display:none}
 .icons a.max-tile svg,.icons a.max-tile:hover svg{stroke:var(--red)}
 
-/* fade between the two sets of squares */
-.icons.enter{animation:menu-in .7s ease both}
-@keyframes menu-in{from{opacity:0;transform:translateY(.5rem)}}
-@media (prefers-reduced-motion:reduce){.icons.enter{animation:none}}
+/* squares stay; icons and names cross over: .25s out, .25s in */
+.icons svg{transition:stroke .2s ease,opacity .25s linear}
+.icons img{transition:filter .2s ease,opacity .25s linear}
+.icons .name{transition:opacity .25s linear}
+.icons.out svg,.icons.out img,.icons.out .name{opacity:0}
