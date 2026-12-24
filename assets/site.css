@@ -149,3 +149,8 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 /* services sub-menu */
 .icons[hidden]{display:none}
 .icons a.max-tile svg,.icons a.max-tile:hover svg{stroke:var(--red)}
+
+/* fade between the two sets of squares */
+.icons.enter{animation:menu-in .3s ease both}
+@keyframes menu-in{from{opacity:0;transform:translateY(.5rem)}}
+@media (prefers-reduced-motion:reduce){.icons.enter{animation:none}}
