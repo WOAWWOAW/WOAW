@@ -118,10 +118,20 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 @media (max-width:60rem){.projects{grid-template-columns:1fr 1fr}}
 @media (max-width:38rem){.projects{grid-template-columns:1fr}}
 
-/* scrolling WOAW line */
-.marquee{display:flex;overflow:hidden;margin:0 calc(var(--pad) * -1) 1.75rem;white-space:nowrap;color:#c8c8c8;font:400 .9rem/1.2 var(--display);letter-spacing:.04em;user-select:none}
-.marquee span{flex:none;animation:marquee 120s linear infinite}
-@keyframes marquee{to{transform:translateX(-100%)}}
-@media (prefers-reduced-motion:reduce){.marquee span{animation:none}}
-/* taller letters */
-.marquee{transform:scaleY(2.5);margin-top:.75rem;margin-bottom:2.75rem}
+/* big WOAW title */
+.wordmark{margin:0 0 2rem}
+.wordmark svg{display:block;width:100%;height:clamp(3.5rem,14vw,8rem);fill:var(--black)}
+.wordmark text{font-family:Outfit,var(--display);font-size:100px;font-weight:700}
+
+/* centred menu, inverted on hover */
+.icons{margin-left:auto;margin-right:auto;width:100%;text-align:center}
+@media (hover:hover){
+.icons a:hover .sq{background:var(--white);box-shadow:inset 0 0 0 1px var(--black)}
+.icons a:hover svg{stroke:var(--black)}
+.icons a:hover img{filter:invert(1)}
+}
+/* wide letters, not page-wide: 7.35 = about 1.6x Outfit's normal width */
+.wordmark svg{width:100%;max-width:28rem;height:auto;aspect-ratio:7.35/1;margin:0 auto}
+/* heaviest weight, natural letter shapes */
+.wordmark text{font-weight:900}
+.wordmark svg{max-width:18rem;aspect-ratio:340/74}
