@@ -117,3 +117,9 @@ footer{flex:none;margin-top:0;padding-bottom:env(safe-area-inset-bottom,0px);hei
 .project{margin:0}
 @media (max-width:60rem){.projects{grid-template-columns:1fr 1fr}}
 @media (max-width:38rem){.projects{grid-template-columns:1fr}}
+
+/* scrolling WOAW line */
+.marquee{display:flex;overflow:hidden;margin:0 calc(var(--pad) * -1) 1.75rem;white-space:nowrap;color:#c8c8c8;font:400 .9rem/1.2 var(--display);letter-spacing:.04em;user-select:none}
+.marquee span{flex:none;animation:marquee 120s linear infinite}
+@keyframes marquee{to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.marquee span{animation:none}}
